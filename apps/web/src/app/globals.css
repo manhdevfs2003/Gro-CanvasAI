@@ -155,6 +155,20 @@ a {
   --bn-colors-editor-text: #3f3f3f;
 }
 
+.text-canvas-editor.bn-container {
+  background: transparent;
+}
+
+.text-canvas-editor .ProseMirror {
+  min-height: 60vh;
+  outline: none;
+  padding-bottom: 5rem;
+}
+
+.text-canvas-editor .bn-block-content {
+  max-width: none;
+}
+
 .custom-blocknote-theme a {
   color: #2563eb !important; /* Tailwind blue-600 */
   text-decoration: none;

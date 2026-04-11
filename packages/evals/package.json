@@ -7,7 +7,7 @@
   "private": true,
   "scripts": {
     "build": "yarn clean && tsc",
-    "clean": "rm -rf ./dist .turbo || true",
+    "clean": "npx rimraf ./dist .turbo",
     "format": "prettier --config .prettierrc --write \"src\"",
     "format:check": "prettier --config .prettierrc --check \"src\"",
     "lint": "eslint src",

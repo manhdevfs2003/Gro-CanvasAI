@@ -1,4 +1,3 @@
-import { ChatAnthropic } from "@langchain/anthropic";
 import {
   type LangGraphRunnableConfig,
   StateGraph,
@@ -16,6 +15,7 @@ import {
   getArtifactContent,
   isArtifactMarkdownContent,
 } from "@opencanvas/shared/utils/artifacts";
+import { getModelFromConfig } from "../utils.js";
 
 export const reflect = async (
   state: typeof ReflectionGraphAnnotation.State,
@@ -47,10 +47,10 @@ export const reflect = async (
     }),
   };
 
-  const model = new ChatAnthropic({
-    model: "claude-3-5-sonnet-20240620",
+  const model = (await getModelFromConfig(config, {
     temperature: 0,
-  }).bindTools([generateReflectionTool], {
+    isToolCalling: true,
+  })).bindTools([generateReflectionTool], {
     tool_choice: "generate_reflections",
   });
 

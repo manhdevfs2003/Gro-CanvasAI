@@ -1,13 +1,13 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { isAuthBypassed } from "./lib/dev-auth";
+import { updateSession } from "./lib/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-
-  if (pathname !== "/") {
-    return NextResponse.redirect(new URL("/", request.url));
+  if (isAuthBypassed()) {
+    return NextResponse.next();
   }
 
-  return NextResponse.next();
+  return updateSession(request);
 }
 
 export const config = {

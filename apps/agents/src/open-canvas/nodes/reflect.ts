@@ -20,6 +20,8 @@ export const reflectNode = async (
         // Ensure we pass in the current graph's assistant ID as this is
         // how we fetch & store the memories.
         open_canvas_assistant_id: config.configurable?.assistant_id,
+        customModelName: config.configurable?.customModelName,
+        modelConfig: config.configurable?.modelConfig,
       },
     };
 
@@ -46,7 +48,7 @@ export const reflectNode = async (
         // This lets us "debounce" repeated requests to the memory graph
         // if the user is actively engaging in a conversation. This saves us $$ and
         // can help reduce the occurrence of duplicate memories.
-        afterSeconds: 5 * 60, // 5 minutes
+        afterSeconds: Number(process.env.REFLECTION_DELAY_SECONDS || 10),
       }
     );
   } catch (e) {

@@ -14,12 +14,11 @@
   "scripts": {
     "dev": "yarn langgraphjs dev --port 54367 --config ../../langgraph.json --no-browser",
     "build": "yarn clean && tsc",
-    "clean": "rm -rf ./dist .turbo || true",
+    "clean": "npx rimraf ./dist .turbo",
     "format": "prettier --config .prettierrc --write \"src\" \"scripts\"",
     "format:check": "prettier --config .prettierrc --check \"src\" \"scripts\"",
     "lint": "eslint src",
-    "lint:fix": "eslint src --fix",
-    "postinstall": "yarn turbo build"
+    "lint:fix": "eslint src --fix"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",

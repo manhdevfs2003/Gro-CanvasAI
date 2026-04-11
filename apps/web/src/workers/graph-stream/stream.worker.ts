@@ -6,7 +6,7 @@ const ctx: Worker = self as any;
 
 ctx.addEventListener("message", async (event: MessageEvent<StreamConfig>) => {
   try {
-    const { threadId, assistantId, input, modelName, modelConfigs } =
+    const { threadId, assistantId, userId, input, modelName, modelConfigs } =
       event.data;
 
     const client = createClient();
@@ -16,6 +16,7 @@ ctx.addEventListener("message", async (event: MessageEvent<StreamConfig>) => {
       streamMode: "events",
       config: {
         configurable: {
+          ...(userId ? { supabase_user_id: userId } : {}),
           customModelName: modelName,
           modelConfig: modelConfigs[modelName as keyof typeof modelConfigs],
         },

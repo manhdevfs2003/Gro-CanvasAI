@@ -9,7 +9,7 @@ import { EditorView } from "@codemirror/view";
 import { HumanMessage } from "@langchain/core/messages";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-import { ActionsToolbar, CodeToolBar } from "./actions_toolbar";
+import { CodeToolBar } from "./actions_toolbar";
 import { CodeRenderer } from "./CodeRenderer";
 import { TextRenderer } from "./TextRenderer";
 import { CustomQuickActions } from "./actions_toolbar/custom";
@@ -40,12 +40,16 @@ function ArtifactRendererComponent(props: ArtifactRendererProps) {
   const { user } = useUserContext();
   const {
     artifact,
+    firstTokenReceived,
     selectedBlocks,
     isStreaming,
     isArtifactSaved,
     artifactUpdateFailed,
+    updateRenderedArtifactRequired,
     setSelectedArtifact,
+    setArtifactContent,
     setMessages,
+    setUpdateRenderedArtifactRequired,
     streamMessage,
     setSelectedBlocks,
   } = graphData;
@@ -73,6 +77,17 @@ function ArtifactRendererComponent(props: ArtifactRendererProps) {
 
       // Check if the selection originated from within the artifact content
       if (selectedText && artifactContentRef.current) {
+        const isInIgnoredRegion = (node: Node | null): boolean => {
+          if (!node) return false;
+
+          const element =
+            node instanceof Element ? node : node.parentElement ?? null;
+
+          return Boolean(
+            element?.closest("[data-artifact-selection-ignore='true']")
+          );
+        };
+
         const isWithinArtifact = (node: Node | null): boolean => {
           if (!node) return false;
           if (node === artifactContentRef.current) return true;
@@ -83,7 +98,12 @@ function ArtifactRendererComponent(props: ArtifactRendererProps) {
         const startInArtifact = isWithinArtifact(range.startContainer);
         const endInArtifact = isWithinArtifact(range.endContainer);
 
-        if (startInArtifact && endInArtifact) {
+        if (
+          startInArtifact &&
+          endInArtifact &&
+          !isInIgnoredRegion(range.startContainer) &&
+          !isInIgnoredRegion(range.endContainer)
+        ) {
           setIsValidSelectionOrigin(true);
           const rects = range.getClientRects();
           const firstRect = rects[0];
@@ -342,13 +362,19 @@ function ArtifactRendererComponent(props: ArtifactRendererProps) {
               <TextRenderer
                 isInputVisible={isInputVisible}
                 isEditing={props.isEditing}
-                isHovering={isHoveringOverArtifact}
               />
             ) : null}
             {currentArtifactContent.type === "code" ? (
               <CodeRenderer
+                key={`code:${currentArtifactContent.index}:${currentArtifactContent.code}`}
+                artifactContent={currentArtifactContent}
                 editorRef={editorRef}
+                firstTokenReceived={firstTokenReceived}
                 isHovering={isHoveringOverArtifact}
+                isStreaming={isStreaming}
+                setArtifactContent={setArtifactContent}
+                setUpdateRenderedArtifactRequired={setUpdateRenderedArtifactRequired}
+                updateRenderedArtifactRequired={updateRenderedArtifactRequired}
               />
             ) : null}
           </div>
@@ -373,15 +399,11 @@ function ArtifactRendererComponent(props: ArtifactRendererProps) {
           />
         )}
       </div>
-      <CustomQuickActions
-        streamMessage={streamMessage}
-        assistantId={selectedAssistant?.assistant_id}
-        user={user}
-        isTextSelected={isSelectionActive || selectedBlocks !== undefined}
-      />
-      {currentArtifactContent.type === "text" ? (
-        <ActionsToolbar
+      {currentArtifactContent.type === "code" ? (
+        <CustomQuickActions
           streamMessage={streamMessage}
+          assistantId={selectedAssistant?.assistant_id}
+          user={user}
           isTextSelected={isSelectionActive || selectedBlocks !== undefined}
         />
       ) : null}

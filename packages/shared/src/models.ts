@@ -463,8 +463,8 @@ const GROQ_MODELS: ModelConfigurationParams[] = [
 
 const GEMINI_MODELS: ModelConfigurationParams[] = [
   {
-    name: "gemini-2.5-flash-preview-05-20",
-    label: "Gemini 2.5 Flash (Preview)",
+    name: "gemini-2.5-flash",
+    label: "Gemini 2.5 Flash",
     config: {
       provider: "google-genai",
       temperatureRange: {
@@ -483,8 +483,8 @@ const GEMINI_MODELS: ModelConfigurationParams[] = [
     isNew: true,
   },
   {
-    name: "gemini-2.5-pro-preview-05-06",
-    label: "Gemini 2.5 Pro (Preview)",
+    name: "gemini-2.5-pro",
+    label: "Gemini 2.5 Pro",
     config: {
       provider: "google-genai",
       temperatureRange: {
@@ -571,7 +571,7 @@ export const LANGCHAIN_USER_ONLY_MODELS = [
   "claude-3-5-sonnet-latest",
   "claude-3-7-sonnet-latest",
   "gemini-2.0-flash-thinking-exp-01-21",
-  "gemini-2.5-pro-preview-05-06",
+  "gemini-2.5-pro",
   "claude-sonnet-4-0",
   "claude-opus-4-0",
   "gpt-4.1",
@@ -589,6 +589,8 @@ export const TEMPERATURE_EXCLUDED_MODELS = [
 export const NON_STREAMING_TOOL_CALLING_MODELS = [
   "gemini-2.0-flash-exp",
   "gemini-1.5-flash",
+  "gemini-2.5-pro",
+  "gemini-2.5-flash",
   "gemini-2.5-pro-preview-05-06",
   "gemini-2.5-flash-preview-05-20",
 ];
@@ -631,9 +633,21 @@ export type ALL_MODEL_NAMES =
   | OLLAMA_MODEL_NAMES
   | GROQ_MODEL_NAMES;
 
-export const DEFAULT_MODEL_NAME: ALL_MODEL_NAMES = OPENAI_MODELS[1].name;
+export function normalizeModelName(modelName: string): string {
+  if (modelName.startsWith("gemini-2.5-flash-preview")) {
+    return "gemini-2.5-flash";
+  }
+
+  if (modelName.startsWith("gemini-2.5-pro-preview")) {
+    return "gemini-2.5-pro";
+  }
+
+  return modelName;
+}
+
+export const DEFAULT_MODEL_NAME: ALL_MODEL_NAMES = GEMINI_MODELS[0].name;
 export const DEFAULT_MODEL_CONFIG: CustomModelConfig = {
-  ...OPENAI_MODELS[1].config,
-  temperatureRange: { ...OPENAI_MODELS[1].config.temperatureRange },
-  maxTokens: { ...OPENAI_MODELS[1].config.maxTokens },
+  ...GEMINI_MODELS[0].config,
+  temperatureRange: { ...GEMINI_MODELS[0].config.temperatureRange },
+  maxTokens: { ...GEMINI_MODELS[0].config.maxTokens },
 };

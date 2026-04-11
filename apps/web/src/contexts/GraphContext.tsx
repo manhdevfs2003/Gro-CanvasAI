@@ -88,7 +88,10 @@ interface GraphData {
   streamMessage: (params: GraphInput) => Promise<void>;
   setArtifactContent: (index: number, content: string) => void;
   clearState: () => void;
-  switchSelectedThread: (thread: Thread) => void;
+  switchSelectedThread: (
+    thread: Thread,
+    options?: { preserveLocalMessages?: boolean }
+  ) => void;
   setUpdateRenderedArtifactRequired: Dispatch<SetStateAction<boolean>>;
 }
 
@@ -111,6 +114,39 @@ function extractStreamDataOutput(output: any) {
     return output[1];
   }
   return output;
+}
+
+function mapThreadMessages(thread: Thread): BaseMessage[] {
+  const threadMessages =
+    ((thread.values as Record<string, any>)?.messages as Record<string, any>[]) ||
+    [];
+
+  return threadMessages.map((msg: Record<string, any>) => {
+    if (msg.response_metadata?.langSmithRunURL) {
+      msg.tool_calls = msg.tool_calls ?? [];
+      msg.tool_calls.push({
+        name: "langsmith_tool_ui",
+        args: { sharedRunURL: msg.response_metadata.langSmithRunURL },
+        id: msg.response_metadata.langSmithRunURL
+          ?.split("https://smith.langchain.com/public/")[1]
+          .split("/")[0],
+      });
+    }
+    return msg as BaseMessage;
+  });
+}
+
+function getMessageSignature(message: BaseMessage): string {
+  const content =
+    typeof message.content === "string"
+      ? message.content
+      : JSON.stringify(message.content);
+  const type =
+    "getType" in message && typeof message.getType === "function"
+      ? message.getType()
+      : ((message as Record<string, any>).type ?? "unknown");
+
+  return `${type}:${content}`;
 }
 
 export function GraphProvider({ children }: { children: ReactNode }) {
@@ -352,6 +388,7 @@ export function GraphProvider({ children }: { children: ReactNode }) {
       const stream = workerService.streamData({
         threadId: currentThreadId,
         assistantId: assistantsData.selectedAssistant.assistant_id,
+        userId: userData.user.id,
         input,
         modelName: threadData.modelName,
         modelConfigs: threadData.modelConfigs,
@@ -1167,7 +1204,10 @@ export function GraphProvider({ children }: { children: ReactNode }) {
                 langgraphNode
               ) &&
               !followupMessageId &&
-              NON_STREAMING_TEXT_MODELS.some((m) => m === threadData.modelName)
+              [
+                ...NON_STREAMING_TEXT_MODELS,
+                ...NON_STREAMING_TOOL_CALLING_MODELS,
+              ].some((m) => m === threadData.modelName)
             ) {
               const message = extractStreamDataOutput(nodeOutput);
               followupMessageId = message.id;
@@ -1178,6 +1218,23 @@ export function GraphProvider({ children }: { children: ReactNode }) {
           }
 
           if (event === "on_chain_end") {
+            if (
+              [
+                "generateArtifact",
+                "updateArtifact",
+                "updateHighlightedText",
+                "rewriteArtifact",
+                "rewriteArtifactTheme",
+                "rewriteCodeArtifactTheme",
+                "customAction",
+              ].includes(langgraphNode) &&
+              nodeOutput?.artifact
+            ) {
+              setFirstTokenReceived(true);
+              setUpdateRenderedArtifactRequired(true);
+              setArtifact(nodeOutput.artifact);
+            }
+
             if (
               langgraphNode === "rewriteArtifact" &&
               taskName === "optionally_update_artifact_meta"
@@ -1257,6 +1314,48 @@ export function GraphProvider({ children }: { children: ReactNode }) {
     } finally {
       setSelectedBlocks(undefined);
       setIsStreaming(false);
+
+      if (currentThreadId) {
+        try {
+          const client = createClient();
+          let refreshedThread = await client.threads.get(currentThreadId);
+          let refreshedMessages = mapThreadMessages(refreshedThread);
+
+          // Some non-streaming followup messages land in thread state slightly
+          // after the artifact is already available. Poll briefly so the chat UI
+          // doesn't permanently miss the first assistant reply.
+          const refreshStartedAt = Date.now();
+          while (
+            refreshedMessages.length <= 1 &&
+            Date.now() - refreshStartedAt < 5_000
+          ) {
+            await new Promise((resolve) => setTimeout(resolve, 500));
+            refreshedThread = await client.threads.get(currentThreadId);
+            refreshedMessages = mapThreadMessages(refreshedThread);
+          }
+
+          switchSelectedThread(refreshedThread, {
+            preserveLocalMessages: true,
+          });
+
+          // Followup messages can land after the artifact state, especially on
+          // non-streaming paths. Stagger a few post-run refreshes so late
+          // thread-state writes don't permanently drop chat messages from the UI.
+          for (const delayMs of [1_500, 4_000, 8_000]) {
+            void (async () => {
+              await new Promise((resolve) => setTimeout(resolve, delayMs));
+              const delayedThread = await client.threads.get(currentThreadId);
+              switchSelectedThread(delayedThread, {
+                preserveLocalMessages: true,
+              });
+            })().catch((error) => {
+              console.error("Failed to run delayed thread refresh", error);
+            });
+          }
+        } catch (e) {
+          console.error("Failed to refresh thread after stream", e);
+        }
+      }
     }
 
     if (runId) {
@@ -1348,7 +1447,10 @@ export function GraphProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  const switchSelectedThread = (thread: Thread) => {
+  const switchSelectedThread = (
+    thread: Thread,
+    options?: { preserveLocalMessages?: boolean }
+  ) => {
     setUpdateRenderedArtifactRequired(true);
     setThreadSwitched(true);
     setChatStarted(true);
@@ -1373,10 +1475,8 @@ export function GraphProvider({ children }: { children: ReactNode }) {
 
     const castValues: {
       artifact: ArtifactV3 | undefined;
-      messages: Record<string, any>[] | undefined;
     } = {
       artifact: undefined,
-      messages: (thread.values as Record<string, any>)?.messages || undefined,
     };
     const castThreadValues = thread.values as Record<string, any>;
     if (castThreadValues?.artifact) {
@@ -1389,28 +1489,41 @@ export function GraphProvider({ children }: { children: ReactNode }) {
       castValues.artifact = undefined;
     }
     lastSavedArtifact.current = castValues?.artifact;
+    const nextMessages = mapThreadMessages(thread);
 
-    if (!castValues?.messages?.length) {
-      setMessages([]);
+    if (!nextMessages.length) {
+      if (!options?.preserveLocalMessages) {
+        setMessages([]);
+      }
       setArtifact(castValues?.artifact);
       return;
     }
     setArtifact(castValues?.artifact);
-    setMessages(
-      castValues.messages.map((msg: Record<string, any>) => {
-        if (msg.response_metadata?.langSmithRunURL) {
-          msg.tool_calls = msg.tool_calls ?? [];
-          msg.tool_calls.push({
-            name: "langsmith_tool_ui",
-            args: { sharedRunURL: msg.response_metadata.langSmithRunURL },
-            id: msg.response_metadata.langSmithRunURL
-              ?.split("https://smith.langchain.com/public/")[1]
-              .split("/")[0],
-          });
-        }
-        return msg as BaseMessage;
-      })
-    );
+    setMessages((prevMessages) => {
+      if (!options?.preserveLocalMessages) {
+        return nextMessages;
+      }
+
+      const nextIds = new Set(nextMessages.map((msg) => msg.id));
+      const nextSignatures = new Set(
+        nextMessages.map((message) => getMessageSignature(message))
+      );
+      const serverIsMissingLocalMessages =
+        nextMessages.length < prevMessages.length ||
+        prevMessages.some((msg) => {
+          if (msg.id) {
+            return !nextIds.has(msg.id);
+          }
+
+          return !nextSignatures.has(getMessageSignature(msg));
+        });
+
+      if (serverIsMissingLocalMessages) {
+        return prevMessages;
+      }
+
+      return nextMessages;
+    });
   };
 
   const contextValue: GraphContentType = {

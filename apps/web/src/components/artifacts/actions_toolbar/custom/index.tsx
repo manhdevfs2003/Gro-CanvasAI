@@ -23,12 +23,14 @@ import { useToast } from "@/hooks/use-toast";
 import { TighterText } from "@/components/ui/header";
 import { GraphInput } from "@opencanvas/shared/types";
 import { User } from "@supabase/supabase-js";
+import { Button } from "@/components/ui/button";
 
 export interface CustomQuickActionsProps {
   isTextSelected: boolean;
   assistantId: string | undefined;
   user: User | undefined;
   streamMessage: (params: GraphInput) => Promise<void>;
+  layout?: "floating" | "inline";
 }
 
 const DropdownMenuItemWithDelete = ({
@@ -175,33 +177,53 @@ export function CustomQuickActions(props: CustomQuickActionsProps) {
         setOpen(o);
       }}
     >
-      <DropdownMenuTrigger className="fixed bottom-4 right-20" asChild>
-        <TooltipIconButton
-          tooltip={
-            props.isTextSelected
-              ? "Quick actions disabled while text is selected"
-              : "Custom quick actions"
-          }
-          variant="outline"
-          className={cn(
-            "transition-colors w-[48px] h-[48px] p-0 rounded-xl",
-            props.isTextSelected
-              ? "cursor-default opacity-50 text-gray-400 hover:bg-background"
-              : "cursor-pointer"
-          )}
-          delayDuration={400}
-        >
-          <WandSparkles
-            className={cn(
-              "w-[26px] h-[26px]",
+      <DropdownMenuTrigger
+        className={props.layout === "inline" ? "" : "fixed bottom-4 right-20"}
+        asChild
+      >
+        {props.layout === "inline" ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            aria-label="Custom quick actions"
+            disabled={props.isTextSelected}
+            className="gap-2 border-gray-200"
+          >
+            <WandSparkles className="h-4 w-4" />
+            Custom actions
+          </Button>
+        ) : (
+          <TooltipIconButton
+            tooltip={
               props.isTextSelected
-                ? "text-gray-400"
-                : "hover:text-gray-900 transition-colors"
+                ? "Quick actions disabled while text is selected"
+                : "Custom quick actions"
+            }
+            variant="outline"
+            className={cn(
+              "transition-colors w-[48px] h-[48px] p-0 rounded-xl",
+              props.isTextSelected
+                ? "cursor-default opacity-50 text-gray-400 hover:bg-background"
+                : "cursor-pointer"
             )}
-          />
-        </TooltipIconButton>
+            delayDuration={400}
+          >
+            <WandSparkles
+              className={cn(
+                "w-[26px] h-[26px]",
+                props.isTextSelected
+                  ? "text-gray-400"
+                  : "hover:text-gray-900 transition-colors"
+              )}
+            />
+          </TooltipIconButton>
+        )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="max-h-[600px] max-w-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
+      <DropdownMenuContent
+        align={props.layout === "inline" ? "start" : "end"}
+        className="max-h-[600px] max-w-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
+      >
         <DropdownMenuLabel>
           <TighterText>Custom Quick Actions</TighterText>
         </DropdownMenuLabel>

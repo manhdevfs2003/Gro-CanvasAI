@@ -17,12 +17,16 @@ import styles from "./CodeRenderer.module.css";
 import { cleanContent } from "@/lib/normalize_string";
 import { cn } from "@/lib/utils";
 import { CopyText } from "./components/CopyText";
-import { getArtifactContent } from "@opencanvas/shared/utils/artifacts";
-import { useGraphContext } from "@/contexts/GraphContext";
 
 export interface CodeRendererProps {
+  artifactContent: ArtifactCodeV3;
   editorRef: MutableRefObject<EditorView | null>;
+  firstTokenReceived: boolean;
   isHovering: boolean;
+  isStreaming: boolean;
+  updateRenderedArtifactRequired: boolean;
+  setArtifactContent: (index: number, content: string) => void;
+  setUpdateRenderedArtifactRequired: (value: boolean) => void;
 }
 
 const getLanguageExtension = (language: string) => {
@@ -59,34 +63,50 @@ const getLanguageExtension = (language: string) => {
 };
 
 export function CodeRendererComponent(props: Readonly<CodeRendererProps>) {
-  const { graphData } = useGraphContext();
   const {
-    artifact,
-    isStreaming,
-    updateRenderedArtifactRequired,
+    artifactContent,
+    editorRef,
     firstTokenReceived,
+    isHovering,
+    isStreaming,
     setArtifactContent,
     setUpdateRenderedArtifactRequired,
-  } = graphData;
+    updateRenderedArtifactRequired,
+  } = props;
 
   useEffect(() => {
     if (updateRenderedArtifactRequired) {
       setUpdateRenderedArtifactRequired(false);
     }
-  }, [updateRenderedArtifactRequired]);
+  }, [setUpdateRenderedArtifactRequired, updateRenderedArtifactRequired]);
 
-  if (!artifact) {
-    return null;
-  }
-
-  const artifactContent = getArtifactContent(artifact) as ArtifactCodeV3;
   const extensions = [getLanguageExtension(artifactContent.language)];
-
-  if (!artifactContent.code) {
-    return null;
-  }
-
+  const codeValue = cleanContent(artifactContent.code);
   const isEditable = !isStreaming;
+
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (!editor) return;
+
+    const currentDoc = editor.state.doc.toString();
+    if (currentDoc === codeValue) return;
+
+    editor.dispatch({
+      changes: {
+        from: 0,
+        to: editor.state.doc.length,
+        insert: codeValue,
+      },
+    });
+  }, [artifactContent.index, codeValue, editorRef]);
+
+  useEffect(() => {
+    return () => {
+      if (editorRef.current) {
+        editorRef.current = null;
+      }
+    };
+  }, [editorRef]);
 
   return (
     <div className="relative">
@@ -105,24 +125,25 @@ export function CodeRendererComponent(props: Readonly<CodeRendererProps>) {
           }
         }
       `}</style>
-      {props.isHovering && (
+      {isHovering && (
         <div className="absolute top-0 right-4 z-10">
           <CopyText currentArtifactContent={artifactContent} />
         </div>
       )}
       <CodeMirror
+        key={`${artifactContent.index}:${artifactContent.language}:${artifactContent.code}`}
         editable={isEditable}
         className={cn(
           "w-full min-h-full",
           styles.codeMirrorCustom,
           isStreaming && !firstTokenReceived ? "pulse-code" : ""
         )}
-        value={cleanContent(artifactContent.code)}
+        value={codeValue}
         height="800px"
         extensions={extensions}
         onChange={(c) => setArtifactContent(artifactContent.index, c)}
         onCreateEditor={(view) => {
-          props.editorRef.current = view;
+          editorRef.current = view;
         }}
       />
     </div>

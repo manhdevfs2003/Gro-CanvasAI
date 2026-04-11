@@ -1,0 +1,580 @@
+(node:4280) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 66fc5aca-a7dd-4626-bb7b-dc63aa882f05 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Failed to share run with id 070c6677-2677-45b1-bcf1-faf6ddc84fbc after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 7e28e1d7-72bf-4c9b-b8cd-484c0153b4c7 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 09c18197-d223-484f-820e-ad049f010394 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+ ⚠ Cross origin request detected from 127.0.0.1 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 0c8a77a5-aef2-4674-900a-76cc0ad40301 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 4732e3ec-200a-4683-8f80-53f933b11a6d after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Failed to share run with id d0884ca3-15db-489f-9c0c-1a4352c76307 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id adec3cd4-0cc9-4d2f-90ad-73b039f2b11e after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Failed to share run with id 8b5c092a-ad41-41e0-a150-b87e319d5d25 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 9b282739-b3db-4503-92d6-c60069fb5d2b after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 0f88e7c1-e4d1-4149-844f-87bd56b20093 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Failed to share run with id 2bdbedef-91a2-4e41-8f65-8b5af87ce50f after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Failed to share run with id 9cf9ea0a-fab4-4a8c-b994-fc354b5c4fbe after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Failed to share run with id 6d8be98c-b815-4d27-b352-d80cf3c096e0 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id e17d3d26-752e-4caa-a725-fbc2931129ae after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Failed to share run with id b80614f1-f745-4ea3-acf6-4c38af0cfd6c after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 79cb0bcf-2816-41a8-be60-c2dc4c74bfb9 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Failed to share run with id cb7b5037-595e-4675-bf5a-73fbba5d6e8e after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 0bbf818f-3abe-4e5c-be24-bab1f7aeba92 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Failed to share run with id 8e76f2db-ede0-414e-b2ff-15178b701985 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id ca8ab117-b6e2-49f6-959d-7eea961dadb7 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+ ⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at parseJSONFromBytes (node:internal/deps/undici/undici:4255:19)
+    at successSteps (node:internal/deps/undici/undici:6902:27)
+    at consumeBody (node:internal/deps/undici/undici:6908:9)
+    at NextRequest.json (node:internal/deps/undici/undici:6847:18)
+    at POST (webpack-internal:///(rsc)/./src/app/api/store/get/route.ts:31:42)
+    at async D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:57228
+    at async eT.execute (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:46851)
+    at async eT.handle (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:58760)
+    at async doRender (D:\Grozone\NewCanvas\node_modules\next\dist\server\base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (D:\Grozone\NewCanvas\node_modules\next\dist\server\base-server.js:1588:28)
+ ⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at parseJSONFromBytes (node:internal/deps/undici/undici:4255:19)
+    at successSteps (node:internal/deps/undici/undici:6902:27)
+    at consumeBody (node:internal/deps/undici/undici:6908:9)
+    at NextRequest.json (node:internal/deps/undici/undici:6847:18)
+    at POST (webpack-internal:///(rsc)/./src/app/api/runs/share/route.ts:26:33)
+    at D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:57234
+    at D:\Grozone\NewCanvas\node_modules\next\dist\server\lib\trace\tracer.js:140:36
+    at NoopContextManager.with (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NoopTracer.startActiveSpan (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18093)
+    at ProxyTracer.startActiveSpan (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:18854)
+    at D:\Grozone\NewCanvas\node_modules\next\dist\server\lib\trace\tracer.js:122:103
+    at NoopContextManager.with (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:7062)
+    at ContextAPI.with (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\@opentelemetry\api\index.js:1:518)
+    at NextTracerImpl.trace (D:\Grozone\NewCanvas\node_modules\next\dist\server\lib\trace\tracer.js:122:28)
+    at D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:48896
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_context_frame:63:14)
+    at Object.wrap (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:40958)
+    at D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:47472
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_context_frame:63:14)
+    at Object.wrap (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:38293)
+    at D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:47434
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_context_frame:63:14)
+    at eT.execute (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:46881)
+    at eT.handle (D:\Grozone\NewCanvas\node_modules\next\dist\compiled\next-server\app-route.runtime.dev.js:6:58771)
+    at doRender (D:\Grozone\NewCanvas\node_modules\next\dist\server\base-server.js:1366:60)
+    at cacheEntry.responseCache.get.routeKind (D:\Grozone\NewCanvas\node_modules\next\dist\server\base-server.js:1588:34)
+    at ResponseCache.get (D:\Grozone\NewCanvas\node_modules\next\dist\server\response-cache\index.js:49:26)
+    at DevServer.renderToResponseWithComponentsImpl (D:\Grozone\NewCanvas\node_modules\next\dist\server\base-server.js:1496:53)
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Failed to share run with id 2ab703f4-100c-4efd-a958-9bff4a8455b6 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id c9bcab8f-55f9-4630-8724-ab9fc520a565 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Failed to share run with id 567858fc-35cc-4042-b140-1a63b1b33906 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 7bc4e7d8-5f7b-4fa9-83f0-416198858552 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 25317d58-501a-4151-bcfd-0cdb3742aaff after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id f6cea3c7-6ded-4e43-b321-ec5a565b0ce7 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id c1a97160-ab74-47fa-a729-1b770ad015c2 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 8ed28670-b310-48d8-b9fa-3bd66659195a after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Failed to share run with id 5fc0d334-c83c-400e-8850-9b9cda8052ce after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 7fd83656-88c8-49a3-b6c4-a3d69109faf9 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 6222de68-2d37-49d9-9c48-2fbfad33238f after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Failed to share run with id b7f03597-531b-4710-8df3-4d34db2720b9 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id 18566c29-34d9-4270-a0ba-ba3b05be326e after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Failed to share run with id c6cd5cfe-e80f-4b0f-8e61-67fb113431e1 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id cdf3f5f9-4c33-422d-a1cb-4618245e1c6b after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Failed to share run with id a0a85203-c6bd-47ce-8b92-8b66aa6704f5 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id ff429d80-b037-4027-9081-cab391d66b84 after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 1 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Attempt 2 failed. Retrying in 5 seconds...
+Failed to share run with id 8424cf4d-9ae8-4fe4-ac11-2a615b9bac0c after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}
+Attempt 3 failed. Retrying in 5 seconds...
+Attempt 4 failed. Retrying in 5 seconds...
+Failed to share run with id da108cc9-3426-4184-b649-a13c025893cd after 5 attempts:
+ Error: Failed to share run. Received status [401]: Unauthorized. Message: {"detail":"Invalid token"}
+    at raiseForStatus (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/error.js:156:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/client.js:1783:13)
+    at async pRetry (webpack-internal:///(rsc)/../../node_modules/langsmith/dist/utils/p-retry/index.js:175:28)
+    at async run (webpack-internal:///(rsc)/../../node_modules/p-queue/dist/index.js:163:29) {
+  status: 401
+}

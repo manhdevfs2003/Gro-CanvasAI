@@ -25,6 +25,7 @@ import {
 import {
   TEMPERATURE_EXCLUDED_MODELS,
   LANGCHAIN_USER_ONLY_MODELS,
+  normalizeModelName,
 } from "@opencanvas/shared/models";
 import { createClient, Session, User } from "@supabase/supabase-js";
 
@@ -178,8 +179,12 @@ export const getModelConfig = (
   apiKey?: string;
   baseUrl?: string;
 } => {
-  const customModelName = config.configurable?.customModelName as string;
-  if (!customModelName) throw new Error("Model name is missing in config.");
+  const rawCustomModelName = config.configurable?.customModelName as
+    | string
+    | undefined;
+  if (!rawCustomModelName) throw new Error("Model name is missing in config.");
+
+  const customModelName = normalizeModelName(rawCustomModelName);
 
   const modelConfig = config.configurable?.modelConfig as CustomModelConfig;
 
@@ -333,6 +338,36 @@ async function getUserFromConfig(
   return authRes.data.user || undefined;
 }
 
+const canUseSelectedModelForArtifactEdits = (
+  modelProvider: string,
+  modelName: string
+) => {
+  return (
+    modelProvider.includes("openai") ||
+    modelName.includes("3-5-sonnet") ||
+    modelName.startsWith("gemini-2.5-")
+  );
+};
+
+async function resolveArtifactEditFallbackModelName(
+  config: LangGraphRunnableConfig
+): Promise<string> {
+  if (process.env.GOOGLE_API_KEY) {
+    return "gemini-2.5-flash";
+  }
+
+  if (process.env.OPENAI_API_KEY) {
+    const user = await getUserFromConfig(config);
+    if (user?.email?.endsWith("@langchain.dev")) {
+      return "gpt-4o";
+    }
+
+    return "gpt-4.1-mini";
+  }
+
+  return getModelConfig(config).modelName;
+}
+
 export function isUsingO1MiniModel(config: LangGraphRunnableConfig) {
   const { modelName } = getModelConfig(config);
   return modelName.includes("o1-mini");
@@ -395,17 +430,53 @@ export async function getModelFromConfig(
         }),
     ...(baseUrl ? { baseUrl } : {}),
     ...(apiKey ? { apiKey } : {}),
-    ...(azureConfig != null
-      ? {
-          azureOpenAIApiKey: azureConfig.azureOpenAIApiKey,
-          azureOpenAIApiInstanceName: azureConfig.azureOpenAIApiInstanceName,
-          azureOpenAIApiDeploymentName:
-            azureConfig.azureOpenAIApiDeploymentName,
-          azureOpenAIApiVersion: azureConfig.azureOpenAIApiVersion,
-          azureOpenAIBasePath: azureConfig.azureOpenAIBasePath,
-        }
-      : {}),
+      ...(azureConfig != null
+        ? {
+            azureOpenAIApiKey: azureConfig.azureOpenAIApiKey,
+            azureOpenAIApiInstanceName: azureConfig.azureOpenAIApiInstanceName,
+            azureOpenAIApiDeploymentName:
+              azureConfig.azureOpenAIApiDeploymentName,
+            azureOpenAIApiVersion: azureConfig.azureOpenAIApiVersion,
+            azureOpenAIBasePath: azureConfig.azureOpenAIBasePath,
+          }
+        : {}),
   });
+}
+
+export async function getArtifactEditingModelFromConfig(
+  config: LangGraphRunnableConfig,
+  extra?: {
+    temperature?: number;
+    maxTokens?: number;
+    isToolCalling?: boolean;
+  }
+): Promise<ReturnType<typeof initChatModel>> {
+  const { modelProvider, modelName } = getModelConfig(config, {
+    isToolCalling: extra?.isToolCalling,
+  });
+
+  if (canUseSelectedModelForArtifactEdits(modelProvider, modelName)) {
+    return await getModelFromConfig(config, extra);
+  }
+
+  const fallbackModelName = await resolveArtifactEditFallbackModelName(config);
+  const normalizedCurrentModel = normalizeModelName(
+    (config.configurable?.customModelName as string | undefined) ?? modelName
+  );
+
+  return await getModelFromConfig(
+    {
+      ...config,
+      configurable: {
+        ...config.configurable,
+        customModelName: fallbackModelName,
+        ...(fallbackModelName !== normalizedCurrentModel
+          ? { modelConfig: undefined }
+          : {}),
+      },
+    },
+    extra
+  );
 }
 
 const cleanBase64 = (base64String: string): string => {

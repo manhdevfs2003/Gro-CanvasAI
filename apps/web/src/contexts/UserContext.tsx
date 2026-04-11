@@ -1,4 +1,5 @@
 import { createSupabaseClient } from "@/lib/supabase/client";
+import { createMockUser, isAuthBypassed } from "@/lib/dev-auth";
 import { User } from "@supabase/supabase-js";
 import {
   createContext,
@@ -32,11 +33,19 @@ export function UserProvider({ children }: { children: ReactNode }) {
       return user;
     }
 
+    if (isAuthBypassed()) {
+      const mockUser = createMockUser();
+      setUser(mockUser);
+      setLoading(false);
+      return mockUser;
+    }
+
     const supabase = createSupabaseClient();
 
     const {
       data: { user: supabaseUser },
     } = await supabase.auth.getUser();
+
     setUser(supabaseUser || undefined);
     setLoading(false);
     return supabaseUser || undefined;

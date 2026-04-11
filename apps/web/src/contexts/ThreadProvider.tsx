@@ -3,6 +3,7 @@ import {
   ALL_MODELS,
   DEFAULT_MODEL_CONFIG,
   DEFAULT_MODEL_NAME,
+  normalizeModelName,
 } from "@opencanvas/shared/models";
 import { CustomModelConfig } from "@opencanvas/shared/types";
 import { Thread } from "@langchain/langgraph-sdk";
@@ -40,7 +41,7 @@ export function ThreadProvider({ children }: { children: ReactNode }) {
   const [threadId, setThreadId] = useQueryState("threadId");
   const [userThreads, setUserThreads] = useState<Thread[]>([]);
   const [isUserThreadsLoading, setIsUserThreadsLoading] = useState(false);
-  const [modelName, setModelName] =
+  const [modelName, setModelNameState] =
     useState<ALL_MODEL_NAMES>(DEFAULT_MODEL_NAME);
   const [createThreadLoading, setCreateThreadLoading] = useState(false);
 
@@ -92,13 +93,14 @@ export function ThreadProvider({ children }: { children: ReactNode }) {
     modelName: ALL_MODEL_NAMES,
     config: CustomModelConfig
   ) => {
+    const normalizedModelName = normalizeModelName(modelName) as ALL_MODEL_NAMES;
     setModelConfigs((prevConfigs) => {
-      if (!config || !modelName) {
+      if (!config || !normalizedModelName) {
         return prevConfigs;
       }
       return {
         ...prevConfigs,
-        [modelName]: {
+        [normalizedModelName]: {
           ...config,
           provider: config.provider,
           temperatureRange: {
@@ -136,6 +138,10 @@ export function ThreadProvider({ children }: { children: ReactNode }) {
     });
   };
 
+  const setModelName = (name: ALL_MODEL_NAMES) => {
+    setModelNameState(normalizeModelName(name) as ALL_MODEL_NAMES);
+  };
+
   const createThread = async (): Promise<Thread | undefined> => {
     if (!user) {
       toast({
@@ -150,10 +156,11 @@ export function ThreadProvider({ children }: { children: ReactNode }) {
     setCreateThreadLoading(true);
 
     try {
+      const normalizedModelName = normalizeModelName(modelName);
       const thread = await client.threads.create({
         metadata: {
           supabase_user_id: user.id,
-          customModelName: modelName,
+          customModelName: normalizedModelName,
           modelConfig: {
             ...modelConfig,
             // Ensure Azure config is included if needed

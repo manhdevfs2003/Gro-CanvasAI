@@ -1,7 +1,6 @@
 import {
   createContextDocumentMessages,
-  getModelConfig,
-  getModelFromConfig,
+  getArtifactEditingModelFromConfig,
   isUsingO1MiniModel,
 } from "../../utils.js";
 import { BaseLanguageModelInput } from "@langchain/core/language_models/base";
@@ -45,35 +44,16 @@ export const updateHighlightedText = async (
   state: typeof OpenCanvasGraphAnnotation.State,
   config: LangGraphRunnableConfig
 ): Promise<OpenCanvasGraphReturnType> => {
-  const { modelProvider, modelName } = getModelConfig(config);
   let model: RunnableBinding<
     BaseLanguageModelInput,
     AIMessageChunk,
     ConfigurableChatModelCallOptions
   >;
-  if (modelProvider.includes("openai") || modelName.includes("3-5-sonnet")) {
-    // Custom model is intelligent enough for updating artifacts
-    model = (
-      await getModelFromConfig(config, {
-        temperature: 0,
-      })
-    ).withConfig({ runName: "update_highlighted_markdown" });
-  } else {
-    // Custom model is not intelligent enough for updating artifacts
-    model = (
-      await getModelFromConfig(
-        {
-          ...config,
-          configurable: {
-            customModelName: "gpt-4o",
-          },
-        },
-        {
-          temperature: 0,
-        }
-      )
-    ).withConfig({ runName: "update_highlighted_markdown" });
-  }
+  model = (
+    await getArtifactEditingModelFromConfig(config, {
+      temperature: 0,
+    })
+  ).withConfig({ runName: "update_highlighted_markdown" });
 
   const currentArtifactContent = state.artifact
     ? getArtifactContent(state.artifact)
